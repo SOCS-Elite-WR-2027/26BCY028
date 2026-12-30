@@ -1,17 +1,15 @@
-<<<<<<< HEAD
-Use the `commit-progression-changelog-builder` skill (`setup/.agents/skills/commit-progression-changelog-builder/SKILL.md`) for this commit.
+Use the single active repository skill at
+`setup/.agents/skills/commit-progression-changelog-builder/SKILL.md`.
 
-Follow it exactly:
-
-1. Ask me for the commit message and wait for my reply.
-2. Commit the files that are already staged (do not stage files on your own).
-3. Prepend the progression entry, including a 2-3 line Progression Summary and a 2-3 line Keylogger Report, to `CHANGELOG.md`.
-4. Commit `CHANGELOG.md` separately as `docs(changelog): record progression for <hash>`.
-5. Push both commits to `origin`.
-=======
-Follow the single repository commit skill in `.github/skills/commit/SKILL.md` exactly.
-Perform its read-only audit first, present the complete report, and ask exactly
-“Commit these files?”. Do not modify, stage, commit, or push anything without the user's
-explicit affirmative confirmation. After confirmation, preserve the existing staged-change,
-separate changelog commit, and push workflow described in the skill.
->>>>>>> c3486bc ( add)
+1. Perform a read-only review of the staged paths and repository state. Do not expose file
+   contents, secrets, remote URLs, or keylogger log contents.
+2. Ask exactly “Commit these files?” and wait for an explicit affirmative answer. If the user
+   declines, do not modify, stage, commit, or push anything.
+3. Ask for the commit message and wait for the user's reply.
+4. Commit only files that are already staged; do not stage files on your own. If nothing is
+   staged, stop and ask the user to stage the files.
+5. Follow the skill to prepend the Progression Summary and Keylogger Report to `CHANGELOG.md`,
+   then commit `CHANGELOG.md` separately as
+   `docs(changelog): record progression for <hash>`.
+6. Push both commits to `origin`. Never force-push, expose secrets, or display keylogger log
+   contents.

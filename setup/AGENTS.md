@@ -1,56 +1,26 @@
-<<<<<<< HEAD
-# AGENTS.md
-
-## Commit workflow — required for every commit
-
-Every commit in this repository **must** use the
-[`commit-progression-changelog-builder`](setup/.agents/skills/commit-progression-changelog-builder/SKILL.md)
-skill:
-
-> `setup/.agents/skills/commit-progression-changelog-builder/SKILL.md`
-
-For each commit:
-
-1. **Ask me for the commit message** before committing anything.
-2. Commit the files already staged (do not stage files on your own).
-3. **Prepend the progression entry to `CHANGELOG.md`** (3–4 line Progression Summary plus
-   3–4 line Keylogger Report).
-4. Commit `CHANGELOG.md` **separately** as `docs(changelog): record progression for <hash>`.
-5. **Push both commits to `origin`.**
-
-The agent lives only in `setup/` — there is no root `.agents/` or `keylogger/` copy. The single
-root `opencode.json` wires it up: `skills` points at `./setup/.agents/skills`, `instructions`
-loads this file, and `commands.commit` defines `/commit` from `setup/COMMIT_COMMAND.md`.
-
-Keylogger sessions live in `setup/keylogger/Windows/logs/`; the newest `.log` supplies the
-Keylogger Report. The bundled helper is
-`setup/.agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py`
-(`--from-git --summary "..." --keylog-comparison "..." --auto-commit --auto-push`, with
-`--keylog-dir setup/keylogger/Windows/logs` if needed).
-
-Never force-push. Never commit secrets or `android/local.properties`.
-=======
 # Repository workflow
 
-## Commit workflow
+## Required commit workflow
 
-Use the single GitHub Copilot Agent Skill at
-[`.github/skills/commit/SKILL.md`](../.github/skills/commit/SKILL.md) for `/commit`.
-The skill is also wired to OpenCode through the root `opencode.json` and
-`setup/COMMIT_COMMAND.md`.
+Use the
+[`commit-progression-changelog-builder`](setup/.agents/skills/commit-progression-changelog-builder/SKILL.md)
+skill for every commit. It is the single active commit skill in this repository. The root
+`opencode.json` points to `./setup/.agents/skills`, loads this file, and defines `/commit`
+using `setup/COMMIT_COMMAND.md`.
 
-The audit is read-only: it lists paths and Git state without displaying file contents, diffs,
-remote URLs, or keylogger log contents. It must present the complete audit and ask
-“Commit these files?” before any write operation. Without an explicit affirmative response,
-make no changes and do not stage, commit, or push.
+Before any commit, review the staged paths and repository state without exposing file contents,
+secrets, remote URLs, or keylogger log contents. Ask “Commit these files?” and wait for an
+explicit affirmative response, then ask for the commit message. Do not stage files on your own;
+if there are no staged files, stop and ask the user to stage them.
 
-After confirmation, the existing workflow commits only already-staged changes, updates
-`CHANGELOG.md` with the progression entry, creates the separate
-`docs(changelog): record progression for <hash>` commit, and pushes both commits to `origin`.
-Never force-push or expose secrets. Never stage the user's files.
+After confirmation, commit only the already-staged changes. Follow the skill to add the
+Progression Summary and Keylogger Report to `CHANGELOG.md`, commit that changelog separately as
+`docs(changelog): record progression for <hash>`, and push both commits to `origin`. Do not
+display keylogger log contents.
 
-The changelog helper remains at
+The skill and helper live only in `setup/`; there is no root `.agents/`, root `keylogger/`, or
+active `.github/skills/commit/` copy. The newest `.log` in
+`setup/keylogger/Windows/logs/` is used by the skill for its Keylogger Report. The helper is
 `setup/.agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py`.
-Keylogger log contents must not be accessed; report only whether a log exists and explicitly
-state that its contents were not read.
->>>>>>> c3486bc ( add)
+
+Never force-push. Never commit secrets or `android/local.properties`.
