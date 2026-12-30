@@ -1,3 +1,8 @@
+# 26BCY028
+Student repository - MIRUDULAA.R.S - 26BCY028
+
+---
+
 # Cyberly
 
 Mobile application built with **React Native + Expo + TypeScript**, **Python + FastAPI**, **Supabase (PostgreSQL + Auth)**, and **SQLite** for offline-first support.
